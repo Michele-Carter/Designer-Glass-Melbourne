@@ -1,0 +1,101 @@
+/* ─── Shared ─── */
+.container { max-width: var(--max); margin: 0 auto; padding: 0 64px; }
+.sectionAlt  { background: var(--bg-alt); }
+.sectionDark { background: var(--bg-dark); }
+.divider     { width: 48px; height: 2px; background: var(--accent); margin: 20px 0; }
+.dividerCenter { margin-left: auto; margin-right: auto; }
+.h2 { font-family: var(--serif); font-size: 38px; font-weight: 400; line-height: 1.2; margin-top: 16px; }
+.sectionHeader { text-align: center; margin-bottom: 48px; }
+
+/* ─── Intro ─── */
+.intro { padding: 96px 0; }
+.introGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.introImages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.introImg { border-radius: var(--r-md); overflow: hidden; }
+.introImg img { width: 100%; height: 260px; object-fit: cover; transition: transform 0.4s ease; display: block; }
+.introImg:hover img { transform: scale(1.04); }
+.introImgTall { grid-row: span 2; }
+.introImgTall img { height: 532px; }
+.introCopy { display: flex; flex-direction: column; gap: 0; }
+.introCopy p { color: var(--text-muted); font-size: 16px; line-height: 1.7; margin-bottom: 16px; }
+.introCopy p:last-of-type { margin-bottom: 32px; }
+.introActions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ─── Services ─── */
+.servicesSection { padding: 96px 0; }
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.serviceCard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.serviceCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(181,128,58,0.12);
+}
+.serviceImg { width: 100%; aspect-ratio: 4/3; overflow: hidden; }
+.serviceImg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; display: block; }
+.serviceCard:hover .serviceImg img { transform: scale(1.06); }
+.serviceBody { padding: 20px 22px 24px; }
+.serviceTitle { font-family: var(--serif); font-size: 19px; font-weight: 500; margin-bottom: 6px; }
+.serviceDesc  { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* ─── Process mini ─── */
+.processMini { padding: 96px 0; }
+.processSubtitle { color: rgba(255,255,255,0.6); font-size: 17px; margin-top: 12px; }
+.processSteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; position: relative; }
+.processStep { position: relative; }
+.processStep:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -28px; top: 12px;
+  color: var(--accent); font-size: 20px;
+}
+.stepNum { font-family: var(--serif); font-size: 64px; font-weight: 300; color: rgba(181,128,58,0.2); line-height: 1; margin-bottom: 16px; }
+.stepTitle { font-family: var(--serif); font-size: 22px; font-weight: 500; margin-bottom: 10px; color: white; }
+.stepDesc  { font-size: 15px; color: rgba(255,255,255,0.6); }
+.processAction { text-align: center; margin-top: 48px; }
+
+/* ─── CTA Banner ─── */
+.ctaBanner {
+  background: var(--bg-dark);
+  color: var(--white);
+  padding: 96px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.ctaBanner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(181,128,58,0.15) 0%, transparent 70%);
+}
+.ctaBanner > * { position: relative; z-index: 1; }
+.ctaH2 { font-family: var(--serif); font-size: 38px; font-weight: 400; color: white; margin: 16px 0; }
+.ctaP  { color: rgba(255,255,255,0.6); font-size: 18px; max-width: 520px; margin: 0 auto 40px; }
+.ctaActions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 1100px) { .servicesGrid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1040px) { .container { padding: 0 24px; } }
+@media (max-width: 900px) {
+  .introGrid { grid-template-columns: 1fr; gap: 48px; }
+  .introImg img { height: 200px; }
+  .introImgTall img { height: 412px; }
+  .servicesGrid { grid-template-columns: repeat(2, 1fr); }
+  .processSteps { grid-template-columns: 1fr; gap: 32px; }
+  .processStep::after { display: none !important; }
+  .intro { padding: 64px 0; }
+  .processMini { padding: 64px 0; }
+  .ctaBanner { padding: 64px 0; }
+  .ctaH2 { font-size: 28px; }
+  .h2 { font-size: 28px; }
+}
+@media (max-width: 600px) { .servicesGrid { grid-template-columns: 1fr; } }

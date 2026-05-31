@@ -1,0 +1,39 @@
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 0; }
+
+.card { border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; transition: box-shadow 0.3s; }
+.card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+
+.imgWrap { height: 400px; overflow: hidden; }
+.imgWrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+.card:hover .imgWrap img { transform: scale(1.03); }
+
+.info { padding: 32px; }
+.name { font-family: var(--serif); font-size: 28px; font-weight: 500; margin-bottom: 8px; }
+.role { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.bio  { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
+
+.feature {
+  margin-top: 80px;
+  background: var(--bg-alt);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.featureImg { overflow: hidden; height: 400px; }
+.featureImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.featureCopy { padding: 48px; }
+.featureTitle { font-family: var(--serif); font-size: 32px; font-weight: 400; margin: 16px 0 0; }
+.divider { width: 48px; height: 2px; background: var(--accent); margin: 20px 0; }
+.featureCopy p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
+.featureCopy a { color: var(--accent); transition: color 0.2s; }
+.featureCopy a:hover { color: var(--accent-dark); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .imgWrap { height: 300px; }
+  .feature { grid-template-columns: 1fr; }
+  .featureImg { height: 280px; }
+  .featureCopy { padding: 32px 24px; }
+}
