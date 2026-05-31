@@ -1,0 +1,21 @@
+.intro { color: var(--text-muted); font-size: 17px; max-width: 640px; margin-bottom: 32px; }
+
+.masonry {
+  columns: 3;
+  column-gap: 16px;
+}
+.item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+.item img { width: 100%; display: block; transition: transform 0.4s; }
+.item:hover img { transform: scale(1.04); }
+
+.action { text-align: center; margin-top: 56px; }
+.action p { color: var(--text-muted); margin-bottom: 20px; }
+
+@media (max-width: 900px) { .masonry { columns: 2; } }
+@media (max-width: 600px) { .masonry { columns: 1; } }

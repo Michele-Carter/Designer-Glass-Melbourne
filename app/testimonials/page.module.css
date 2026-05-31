@@ -1,0 +1,9 @@
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 32px; }
+.stars    { color: var(--accent); font-size: 16px; letter-spacing: 2px; margin-bottom: 16px; }
+.quote    { font-family: var(--serif); font-size: 17px; font-style: italic; line-height: 1.7; color: var(--text); margin-bottom: 20px; }
+.author   { font-size: 14px; font-weight: 600; color: var(--text); }
+.location { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.action   { margin-top: 56px; text-align: center; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
